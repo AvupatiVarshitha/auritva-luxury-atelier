@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Storefront architecture
+
+- Keep the storefront on the existing TanStack Start stack; put shared shop state and reusable storefront UI in `src/components/storefront/`, and catalog data in `src/lib/`. This keeps routes focused and the product catalog replaceable when a commerce backend is chosen.
