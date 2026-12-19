@@ -19,6 +19,7 @@ export type Product = {
   fabric: string;
   care: string;
   image: string;
+  gallery: string[];
   isNew: boolean;
   sizes: string[];
 };
@@ -35,6 +36,7 @@ export const products: Product[] = [
     fabric: "100% responsibly sourced silk",
     care: "Professional dry clean. Store folded in a cool, dry place.",
     image: silkImage,
+    gallery: [silkImage, womenCampaign, knitImage],
     isNew: true,
     sizes: ["XS", "S", "M", "L"],
   },
@@ -49,6 +51,7 @@ export const products: Product[] = [
     fabric: "Wool blend with cupro lining",
     care: "Professional dry clean only.",
     image: womenCampaign,
+    gallery: [womenCampaign, silkImage, knitImage],
     isNew: true,
     sizes: ["XS", "S", "M", "L"],
   },
@@ -63,6 +66,7 @@ export const products: Product[] = [
     fabric: "70% merino wool, 30% cashmere",
     care: "Hand wash cold with wool detergent. Dry flat.",
     image: knitImage,
+    gallery: [knitImage, silkImage, womenCampaign],
     isNew: true,
     sizes: ["XS", "S", "M", "L"],
   },
@@ -77,6 +81,7 @@ export const products: Product[] = [
     fabric: "Italian wool and cotton blend",
     care: "Professional dry clean. Cool iron inside out.",
     image: silkImage,
+    gallery: [silkImage, womenCampaign, knitImage],
     isNew: false,
     sizes: ["XS", "S", "M", "L"],
   },
@@ -91,6 +96,7 @@ export const products: Product[] = [
     fabric: "Italian double-face wool",
     care: "Professional dry clean only.",
     image: menCampaign,
+    gallery: [menCampaign, coatImage, knitImage],
     isNew: true,
     sizes: ["S", "M", "L", "XL"],
   },
@@ -105,6 +111,7 @@ export const products: Product[] = [
     fabric: "100% extra-fine merino wool",
     care: "Hand wash cold. Dry flat away from direct heat.",
     image: knitImage,
+    gallery: [knitImage, menCampaign, coatImage],
     isNew: false,
     sizes: ["S", "M", "L", "XL"],
   },
@@ -119,6 +126,7 @@ export const products: Product[] = [
     fabric: "Recycled wool blend",
     care: "Professional dry clean. Air between wears.",
     image: coatImage,
+    gallery: [coatImage, unisexCampaign, knitImage],
     isNew: true,
     sizes: ["XS", "S", "M", "L", "XL"],
   },
@@ -133,6 +141,7 @@ export const products: Product[] = [
     fabric: "Organic cotton twill",
     care: "Machine wash cold with like colors. Line dry.",
     image: unisexCampaign,
+    gallery: [unisexCampaign, coatImage, knitImage],
     isNew: false,
     sizes: ["XS", "S", "M", "L", "XL"],
   },
@@ -149,6 +158,83 @@ export const genderEdits: { title: Gender; image: string; note: string; slug: st
   { title: "Men", image: menCampaign, note: "Quietly considered.", slug: "men" },
   { title: "Unisex", image: unisexCampaign, note: "Made to belong to you.", slug: "unisex" },
 ];
+
+export type Collection = {
+  slug: string;
+  title: string;
+  eyebrow: string;
+  description: string;
+  image: string;
+};
+
+export const collections: Record<string, Collection> = {
+  all: {
+    slug: "all",
+    title: "Shop all",
+    eyebrow: "THE COMPLETE AURITVA WARDROBE",
+    description: "A considered collection of enduring pieces, defined by ease, material, and modern form.",
+    image: womenCampaign,
+  },
+  "latest-drops": {
+    slug: "latest-drops",
+    title: "Latest drops",
+    eyebrow: "JUST ARRIVED",
+    description: "New expressions of the AURITVA point of view, introduced with intention.",
+    image: unisexCampaign,
+  },
+  women: {
+    slug: "women",
+    title: "Women",
+    eyebrow: "THE WOMEN’S COLLECTION",
+    description: "Quietly expressive pieces shaped around movement, confidence, and considered detail.",
+    image: womenCampaign,
+  },
+  men: {
+    slug: "men",
+    title: "Men",
+    eyebrow: "THE MEN’S COLLECTION",
+    description: "A study in proportion and texture, made for a presence that needs no introduction.",
+    image: menCampaign,
+  },
+  unisex: {
+    slug: "unisex",
+    title: "Unisex",
+    eyebrow: "MADE TO BELONG TO YOU",
+    description: "Shared silhouettes with a generous point of view—designed for whoever wears them.",
+    image: unisexCampaign,
+  },
+  "modern-form": {
+    slug: "modern-form",
+    title: "Modern Form",
+    eyebrow: "THE AURITVA EDIT · 01",
+    description: "Clean lines, considered shape, and a quiet sense of occasion.",
+    image: womenCampaign,
+  },
+  "soft-structure": {
+    slug: "soft-structure",
+    title: "Soft Structure",
+    eyebrow: "THE AURITVA EDIT · 02",
+    description: "A softer kind of presence, built around touchable texture and natural ease.",
+    image: knitImage,
+  },
+  "new-classics": {
+    slug: "new-classics",
+    title: "New Classics",
+    eyebrow: "THE AURITVA EDIT · 03",
+    description: "Familiar forms, quietly refined—pieces to return to.",
+    image: coatImage,
+  },
+};
+
+export type CollectionFilters = {
+  category: string;
+  price: string;
+  sort: string;
+};
+
+export function findCollection(slug: string): Collection | undefined {
+  return collections[slug];
+}
 
 export function formatPrice(price: number): string {
   return new Intl.NumberFormat("en-IN", {
@@ -170,6 +256,21 @@ export function productsForCollection(slug: string): Product[] {
   }
   const group = edits.find((edit) => edit.slug === slug)?.title;
   return products.filter((product) => product.group === group);
+}
+
+export function filterAndSortProducts(items: Product[], filters: CollectionFilters): Product[] {
+  const filtered = items.filter((product) => {
+    if (filters.category !== "all" && product.category !== filters.category) return false;
+    if (filters.price === "under-20000" && product.price >= 20000) return false;
+    if (filters.price === "20000-35000" && (product.price < 20000 || product.price > 35000)) return false;
+    if (filters.price === "above-35000" && product.price <= 35000) return false;
+    return true;
+  });
+
+  if (filters.sort === "price-low") return filtered.sort((a, b) => a.price - b.price);
+  if (filters.sort === "price-high") return filtered.sort((a, b) => b.price - a.price);
+  if (filters.sort === "newest") return filtered.sort((a, b) => Number(b.isNew) - Number(a.isNew));
+  return filtered;
 }
 
 export function searchProducts(term: string): Product[] {
