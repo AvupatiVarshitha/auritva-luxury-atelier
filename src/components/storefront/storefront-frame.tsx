@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
-import { Heart, Menu, Search, ShoppingBag, UserRound, X } from "lucide-react";
+import { Heart, Instagram, Menu, Search, ShoppingBag, UserRound, X } from "lucide-react";
 import emblem from "@/assets/auritva-emblem.jpg.asset.json";
 import { findProduct, formatPrice, searchProducts } from "@/lib/storefront";
 import { StorefrontProvider, useStorefront } from "./store-context";
@@ -150,7 +150,7 @@ function SiteFooter() {
       <div className="site-footer__main"><div className="site-footer__brand"><BrandMark /><p>WEAR YOUR PRESENCE.</p></div>
         <div className="site-footer__links"><div><span className="eyebrow">THE COLLECTION</span><Link to="/collections/$slug" params={{ slug: "all" }}>Shop all</Link><Link to="/collections/$slug" params={{ slug: "latest-drops" }}>Latest drops</Link><Link to="/collections/$slug" params={{ slug: "women" }}>Women</Link><Link to="/collections/$slug" params={{ slug: "men" }}>Men</Link><Link to="/collections/$slug" params={{ slug: "unisex" }}>Unisex</Link></div>
           <div><span className="eyebrow">THE HOUSE</span><Link to="/about">About us</Link><Link to="/contact">Contact</Link><Link to="/account">Your account</Link></div>
-          <div><span className="eyebrow">AURITVA ONLINE</span><a href="https://www.instagram.com/" target="_blank" rel="noreferrer">Instagram ↗</a><Link to="/privacy">Privacy policy</Link><Link to="/terms">Terms &amp; conditions</Link></div>
+          <div><span className="eyebrow">AURITVA ONLINE</span><span className="site-footer__social" aria-label="Instagram profile link will be added when confirmed"><Instagram size={15} strokeWidth={1.4} /><span>Instagram · coming soon</span></span><Link to="/privacy">Privacy policy</Link><Link to="/terms">Terms &amp; conditions</Link></div>
         </div>
       </div>
       <div className="site-footer__bottom"><span>© {new Date().getFullYear()} AURITVA. ALL RIGHTS RESERVED.</span><span>CRAFTED WITH INTENTION.</span><a href="#main-content">BACK TO TOP ↑</a></div>

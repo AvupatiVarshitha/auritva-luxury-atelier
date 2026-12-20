@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { products, useStorefront as noStorefront } from "@/lib/storefront";
+import { products } from "@/lib/storefront";
 import { useStorefront } from "./store-context";
 import { ProductGrid } from "./product-grid";
 import womenImage from "@/assets/campaign-women.jpg";
