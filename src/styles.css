@@ -438,9 +438,9 @@
   .collection-hero__copy h1 { font-size: 49px; }
   .collection-hero__image { min-height: 0; max-height: 390px; aspect-ratio: 0.9; }
   .collection-filters { align-items: flex-start; flex-direction: column; gap: 9px; margin: 0 6% 22px; }
-  .collection-filters__controls { width: 100%; justify-content: space-between; gap: 7px; }
-  .collection-filters label { gap: 4px; font-size: 7px; }
-  .collection-filters select { max-width: 120px; font-size: 8px; }
+  .collection-filters__controls { display: grid; width: 100%; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .collection-filters label { min-width: 0; align-items: flex-start; flex-direction: column; gap: 4px; font-size: 7px; }
+  .collection-filters select { box-sizing: border-box; width: 100%; min-width: 0; max-width: 100%; padding-right: 4px; font-size: 8px; }
   .collection-products { margin: 0 6% 75px; }
   .collection-products .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 11px; }
   .product-detail { grid-template-columns: 1fr; gap: 22px; padding: 20px 0 70px; }
