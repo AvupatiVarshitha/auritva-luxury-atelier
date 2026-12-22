@@ -21,6 +21,8 @@ describe("App routing", () => {
     ["/contact", "/contact"],
     ["/privacy", "/privacy"],
     ["/terms", "/terms"],
+    ["/shipping", "/shipping"],
+    ["/returns", "/returns"],
     ["/wishlist", "/wishlist"],
     ["/collections/all", "/collections/$slug"],
     ["/products/silk-column-shirt", "/products/$slug"],
