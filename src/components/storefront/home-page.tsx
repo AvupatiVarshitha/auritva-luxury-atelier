@@ -11,16 +11,6 @@ export function HomePage() {
         <div className="section-center"><Link className="text-link" to="/collections/$slug" params={{ slug: "all" }}>VIEW ALL PIECES <span aria-hidden="true">↗</span></Link></div>
       </section>
 
-      <section className="hero" aria-labelledby="home-title">
-        <div className="hero__content">
-          <img className="hero__mark" src={emblem.url} alt="AURITVA gold A. monogram" />
-          <h1 className="hero__wordmark" id="home-title">AURITVA</h1>
-          <p className="hero__tagline">WEAR YOUR PRESENCE.</p>
-          <Link className="hero__cta" to="/collections/$slug" params={{ slug: "all" }}>DISCOVER THE EDIT <span aria-hidden="true">↓</span></Link>
-        </div>
-        <span className="hero__index">AN EXPRESSION OF SELF</span>
-        <span className="hero__season">CONTEMPORARY LUXURY</span>
-      </section>
 
       <section className="philosophy" aria-labelledby="philosophy-title">
         <div>
