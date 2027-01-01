@@ -4,7 +4,7 @@ import { Heart, X } from "lucide-react";
 import { formatPrice, type Product } from "@/lib/storefront";
 import { useStorefront } from "./store-context";
 
-export function ProductCard({ product, index = 0 }: { product: Product; index?: number }) {
+export function ProductCard({ product, index = 0, priority = false }: { product: Product; index?: number; priority?: boolean }) {
   const { wishlist, toggleWishlist } = useStorefront();
   const [quickViewOpen, setQuickViewOpen] = useState(false);
   const saved = wishlist.includes(product.slug);
@@ -18,7 +18,7 @@ export function ProductCard({ product, index = 0 }: { product: Product; index?: 
           className="product-card__image-link"
           aria-label={`View ${product.name}`}
         >
-          <img className="product-card__image" src={product.image} alt={`${product.name} — ${product.gender} collection`} loading="lazy" />
+          <img className="product-card__image" src={product.image} alt={`${product.name} — ${product.gender} collection`} loading={priority ? "eager" : "lazy"} fetchPriority={priority ? "high" : "auto"} />
         </Link>
         {product.isNew && <span className="product-card__label">JUST ARRIVED</span>}
         <button

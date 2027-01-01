@@ -4,10 +4,13 @@ import { edits, genderEdits, products } from "@/lib/storefront";
 import { ProductGrid } from "./product-grid";
 
 export function HomePage() {
-  const latest = products.filter((product) => product.isNew).slice(0, 4);
-
   return (
     <>
+      <section className="latest-section" aria-label="AURITVA products">
+        <ProductGrid products={products} priorityCount={2} />
+        <div className="section-center"><Link className="text-link" to="/collections/$slug" params={{ slug: "all" }}>VIEW ALL PIECES <span aria-hidden="true">↗</span></Link></div>
+      </section>
+
       <section className="hero" aria-labelledby="home-title">
         <div className="hero__content">
           <img className="hero__mark" src={emblem.url} alt="AURITVA gold A. monogram" />
@@ -60,15 +63,6 @@ export function HomePage() {
             </Link>
           ))}
         </div>
-      </section>
-
-      <section className="latest-section" aria-labelledby="latest-title">
-        <div className="section-heading">
-          <div><p className="eyebrow">A NEW POINT OF VIEW</p><h2 className="serif-heading section-heading__title" id="latest-title">Latest drops</h2></div>
-          <p className="section-heading__note">New expressions of the AURITVA point of view, introduced with intention.</p>
-        </div>
-        <ProductGrid products={latest} />
-        <div className="section-center"><Link className="text-link" to="/collections/$slug" params={{ slug: "latest-drops" }}>VIEW ALL PIECES <span aria-hidden="true">↗</span></Link></div>
       </section>
 
       <section className="statement" aria-labelledby="statement-title">
