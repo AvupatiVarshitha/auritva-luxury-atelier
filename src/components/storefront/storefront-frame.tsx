@@ -1,7 +1,7 @@
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
-import { Heart, Instagram, Menu, Search, ShoppingBag, UserRound, X } from "lucide-react";
-import { findProduct, formatPrice, searchProducts, shopCategories, shopGenders } from "@/lib/storefront";
+import { Heart, Instagram, Search, ShoppingBag, UserRound, X } from "lucide-react";
+import { findProduct, formatPrice, searchProducts, shopGenders } from "@/lib/storefront";
 import { StorefrontProvider, useStorefront } from "./store-context";
 import { ProductImage } from "./product-image";
 
@@ -19,76 +19,81 @@ function BrandMark({ compact = false }: { compact?: boolean }) {
 
 function FrameContent({ children }: { children: ReactNode }) {
   const [searchOpen, setSearchOpen] = useState(false);
-  const [sidebarOpen, setSidebarOpen] = useState(true);
   const { cartOpen, setCartOpen } = useStorefront();
 
   return (
     <>
-      <SiteHeader
-        onSearch={() => setSearchOpen(true)}
-        sidebarOpen={sidebarOpen}
-        onToggleSidebar={() => setSidebarOpen((open) => !open)}
-      />
-      <div className={`storefront-layout${sidebarOpen ? "" : " storefront-layout--sidebar-closed"}`}>
-        <ShopNavigation open={sidebarOpen} />
-        <div className="storefront-layout__content">
-          <main id="main-content">{children}</main>
-          <SiteFooter />
-        </div>
-      </div>
+      <SiteHeader onSearch={() => setSearchOpen(true)} />
+      <main id="main-content">{children}</main>
+      <SiteFooter />
       {searchOpen && <SearchPanel onClose={() => setSearchOpen(false)} />}
       {cartOpen && <CartDrawer onClose={() => setCartOpen(false)} />}
     </>
   );
 }
 
-function ShopNavigation({ open }: { open: boolean }) {
-  return (
-    <nav id="shop-sidebar" className="shop-sidebar" aria-label="Shop collections" hidden={!open}>
-      <div className="shop-sidebar__group">
-        <span className="shop-sidebar__label">THE COLLECTION</span>
-        <div className="shop-sidebar__links">
-          {shopCategories.map((item) => (
-            <Link key={item.slug} to="/collections/$slug" params={{ slug: item.slug }}>{item.label}</Link>
-          ))}
-        </div>
-      </div>
-      <div className="shop-sidebar__group shop-sidebar__gender">
-        <span className="shop-sidebar__label">SHOP BY GENDER</span>
-        <div className="shop-sidebar__links">
-          {shopGenders.map((item) => (
-            <Link key={item.slug} to="/collections/$slug" params={{ slug: item.slug }}>{item.label}</Link>
-          ))}
-        </div>
-      </div>
-      <div className="shop-sidebar__group shop-sidebar__house">
-        <span className="shop-sidebar__label">THE HOUSE</span>
-        <div className="shop-sidebar__links">
-          <Link to="/about">About us</Link>
-          <Link to="/contact">Contact us</Link>
-        </div>
-      </div>
-    </nav>
-  );
-}
-
-function SiteHeader({ onSearch, sidebarOpen, onToggleSidebar }: {
+function SiteHeader({ onSearch }: {
   onSearch: () => void;
-  sidebarOpen: boolean;
-  onToggleSidebar: () => void;
 }) {
+  const headerRef = useRef<HTMLElement>(null);
+  const innerRef = useRef<HTMLDivElement>(null);
+  const brandRef = useRef<HTMLAnchorElement>(null);
   const { cart, wishlist, setCartOpen } = useStorefront();
   const cartCount = cart.reduce((total, item) => total + item.quantity, 0);
 
+  useEffect(() => {
+    const updateHeader = () => {
+      const header = headerRef.current;
+      const inner = innerRef.current;
+      const brand = brandRef.current;
+      if (!header || !inner || !brand) return;
+
+      const isMobile = window.matchMedia("(max-width: 720px)").matches;
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const progress = reducedMotion
+        ? Number(window.scrollY > 24)
+        : Math.min(1, Math.max(0, (window.scrollY - 24) / 120));
+      const setPx = (property: string, start: number, end: number) => {
+        header.style.setProperty(property, `${start + (end - start) * progress}px`);
+      };
+
+      setPx("--header-inner-height", isMobile ? 64 : 74, isMobile ? 48 : 52);
+      setPx("--header-nav-height", isMobile ? 40 : 43, isMobile ? 34 : 36);
+      setPx("--header-nav-link-height", isMobile ? 39 : 42, isMobile ? 33 : 35);
+      setPx("--header-brand-gap", isMobile ? 5 : 9, isMobile ? 5 : 6);
+      setPx("--header-brand-logo-size", isMobile ? 30 : 33, isMobile ? 23 : 25);
+      setPx("--header-brand-font-size", isMobile ? 14 : 16, isMobile ? 12 : 13);
+      header.style.setProperty(
+        "--header-brand-letter-spacing",
+        `${(isMobile ? 0.18 : 0.24) + ((isMobile ? 0.13 : 0.16) - (isMobile ? 0.18 : 0.24)) * progress}em`,
+      );
+      const centeredLeft = Math.max(0, (inner.clientWidth - brand.getBoundingClientRect().width) / 2);
+      header.style.setProperty("--header-brand-left", `${centeredLeft * (1 - progress)}px`);
+    };
+
+    let frame = 0;
+    const handleScroll = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        updateHeader();
+      });
+    };
+
+    updateHeader();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("resize", handleScroll);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleScroll);
+    };
+  }, []);
+
   return (
-    <header className="site-header">
-      <div className="site-header__inner">
-        <div className="site-header__left">
-          <button className="icon-button site-header__sidebar-toggle" aria-label={sidebarOpen ? "Close shop sidebar" : "Open shop sidebar"} aria-controls="shop-sidebar" aria-expanded={sidebarOpen} onClick={onToggleSidebar} type="button">
-            {sidebarOpen ? <X size={19} strokeWidth={1.5} /> : <Menu size={19} strokeWidth={1.5} />}
-          </button>
-        </div>
-        <Link to="/" className="site-header__brand" aria-label="AURITVA home">
+    <header className="site-header" ref={headerRef}>
+      <div className="site-header__inner" ref={innerRef}>
+        <Link to="/" className="site-header__brand" aria-label="AURITVA home" ref={brandRef}>
           <img src="/favicon.png" alt="" />
           <span>AURITVA</span>
         </Link>
@@ -103,6 +108,19 @@ function SiteHeader({ onSearch, sidebarOpen, onToggleSidebar }: {
           </button>
         </div>
       </div>
+      <nav className="site-nav" aria-label="Shop navigation">
+        <Link to="/collections/$slug" params={{ slug: "all" }}>SHOP ALL</Link>
+        <Link to="/collections/$slug" params={{ slug: "latest-drops" }}>LATEST DROPS</Link>
+        <details className="site-nav__gender">
+          <summary>GENDER <span aria-hidden="true">⌄</span></summary>
+          <div className="site-nav__dropdown">
+            {shopGenders.map((item) => (
+              <Link key={item.slug} to="/collections/$slug" params={{ slug: item.slug }}>{item.label}</Link>
+            ))}
+          </div>
+        </details>
+        <Link to="/about">ABOUT US</Link>
+      </nav>
     </header>
   );
 }
