@@ -16,6 +16,7 @@ export type Product = {
   gender: Gender;
   group: EditGroup;
   description: string;
+  fitNote: string;
   fabric: string;
   care: string;
   image: string;
@@ -23,6 +24,32 @@ export type Product = {
   isNew: boolean;
   sizes: string[];
 };
+
+export type ResponsiveProductImageSources = {
+  avif: string;
+  jpeg: string;
+};
+
+function createResponsiveImageSources(name: string, original: string): ResponsiveProductImageSources {
+  const base = `/product-images/${name}`;
+  return {
+    avif: `${base}-360.avif 360w, ${base}-660.avif 660w, ${base}-1020.avif 1020w`,
+    jpeg: `${base}-360.jpg 360w, ${base}-660.jpg 660w, ${base}-1020.jpg 1020w, ${original} 1104w`,
+  };
+}
+
+const responsiveProductImages: Record<string, ResponsiveProductImageSources> = {
+  [silkImage]: createResponsiveImageSources("product-silk", silkImage),
+  [knitImage]: createResponsiveImageSources("product-knit", knitImage),
+  [coatImage]: createResponsiveImageSources("product-coat", coatImage),
+  [womenCampaign]: createResponsiveImageSources("campaign-women", womenCampaign),
+  [menCampaign]: createResponsiveImageSources("campaign-men", menCampaign),
+  [unisexCampaign]: createResponsiveImageSources("campaign-unisex", unisexCampaign),
+};
+
+export function getResponsiveProductImageSources(src: string): ResponsiveProductImageSources | undefined {
+  return responsiveProductImages[src];
+}
 
 export const products: Product[] = [
   {
@@ -33,6 +60,7 @@ export const products: Product[] = [
     gender: "Women",
     group: "Modern Form",
     description: "A softly sculpted shirt in luminous silk, finished with a sweeping collar and a considered, easy line.",
+    fitNote: "Softly sculpted with an easy, considered line.",
     fabric: "100% responsibly sourced silk",
     care: "Professional dry clean. Store folded in a cool, dry place.",
     image: silkImage,
@@ -48,6 +76,7 @@ export const products: Product[] = [
     gender: "Women",
     group: "Modern Form",
     description: "A clean, elongated silhouette with soft shoulders and a sense of quiet occasion.",
+    fitNote: "Elongated silhouette with soft shoulders.",
     fabric: "Wool blend with cupro lining",
     care: "Professional dry clean only.",
     image: womenCampaign,
@@ -63,6 +92,7 @@ export const products: Product[] = [
     gender: "Women",
     group: "Soft Structure",
     description: "An intimate layer in fine-gauge cashmere, shaped to drape rather than define.",
+    fitNote: "Designed to drape rather than define.",
     fabric: "70% merino wool, 30% cashmere",
     care: "Hand wash cold with wool detergent. Dry flat.",
     image: knitImage,
@@ -78,6 +108,7 @@ export const products: Product[] = [
     gender: "Women",
     group: "New Classics",
     description: "A precise high-rise trouser with a fluid leg, designed to move effortlessly through the day.",
+    fitNote: "High-rise waist with a fluid leg.",
     fabric: "Italian wool and cotton blend",
     care: "Professional dry clean. Cool iron inside out.",
     image: silkImage,
@@ -93,6 +124,7 @@ export const products: Product[] = [
     gender: "Men",
     group: "Modern Form",
     description: "A modern double-breasted coat in deep ink, balanced with soft structure and natural movement.",
+    fitNote: "Double-breasted shape with soft structure.",
     fabric: "Italian double-face wool",
     care: "Professional dry clean only.",
     image: menCampaign,
@@ -108,6 +140,7 @@ export const products: Product[] = [
     gender: "Men",
     group: "Soft Structure",
     description: "A considered crewneck in exceptionally soft merino, made for the in-between hours.",
+    fitNote: "A considered crewneck silhouette.",
     fabric: "100% extra-fine merino wool",
     care: "Hand wash cold. Dry flat away from direct heat.",
     image: knitImage,
@@ -123,6 +156,7 @@ export const products: Product[] = [
     gender: "Unisex",
     group: "New Classics",
     description: "An open, generous shape in brushed wool—designed to belong to whoever wears it.",
+    fitNote: "Open, generous shape.",
     fabric: "Recycled wool blend",
     care: "Professional dry clean. Air between wears.",
     image: coatImage,
@@ -138,6 +172,7 @@ export const products: Product[] = [
     gender: "Unisex",
     group: "Modern Form",
     description: "A generously cut layer in washed cotton twill, with a precise pocket and an easy hand.",
+    fitNote: "Generously cut overshirt.",
     fabric: "Organic cotton twill",
     care: "Machine wash cold with like colors. Line dry.",
     image: unisexCampaign,
@@ -165,6 +200,7 @@ export type Collection = {
   eyebrow: string;
   description: string;
   image: string;
+  category?: string;
 };
 
 export const collections: Record<string, Collection> = {
@@ -181,6 +217,38 @@ export const collections: Record<string, Collection> = {
     eyebrow: "JUST ARRIVED",
     description: "New expressions of the AURITVA point of view, introduced with intention.",
     image: unisexCampaign,
+  },
+  shirts: {
+    slug: "shirts",
+    title: "Shirts",
+    eyebrow: "THE SHIRT COLLECTION",
+    description: "Explore the latest AURITVA shirts.",
+    image: silkImage,
+    category: "Shirts",
+  },
+  outerwear: {
+    slug: "outerwear",
+    title: "Outerwear",
+    eyebrow: "THE OUTERWEAR COLLECTION",
+    description: "Explore the latest AURITVA outerwear.",
+    image: coatImage,
+    category: "Outerwear",
+  },
+  knitwear: {
+    slug: "knitwear",
+    title: "Knitwear",
+    eyebrow: "THE KNITWEAR COLLECTION",
+    description: "Explore the latest AURITVA knitwear.",
+    image: knitImage,
+    category: "Knitwear",
+  },
+  trousers: {
+    slug: "trousers",
+    title: "Trousers",
+    eyebrow: "THE TROUSER COLLECTION",
+    description: "Explore the latest AURITVA trousers.",
+    image: silkImage,
+    category: "Trousers",
   },
   women: {
     slug: "women",
@@ -226,6 +294,21 @@ export const collections: Record<string, Collection> = {
   },
 };
 
+export const shopCategories = [
+  { slug: "latest-drops", label: "Latest drops" },
+  { slug: "shirts", label: "Shirts" },
+  { slug: "outerwear", label: "Outerwear" },
+  { slug: "knitwear", label: "Knitwear" },
+  { slug: "trousers", label: "Trousers" },
+  { slug: "all", label: "Shop all" },
+] as const;
+
+export const shopGenders = [
+  { slug: "women", label: "Women" },
+  { slug: "men", label: "Men" },
+  { slug: "unisex", label: "Unisex" },
+] as const;
+
 export type CollectionFilters = {
   category: string;
   price: string;
@@ -254,6 +337,8 @@ export function productsForCollection(slug: string): Product[] {
   if (slug === "women" || slug === "men" || slug === "unisex") {
     return products.filter((product) => product.gender.toLowerCase() === slug);
   }
+  const category = collections[slug]?.category;
+  if (category) return products.filter((product) => product.category === category);
   const group = edits.find((edit) => edit.slug === slug)?.title;
   return products.filter((product) => product.group === group);
 }

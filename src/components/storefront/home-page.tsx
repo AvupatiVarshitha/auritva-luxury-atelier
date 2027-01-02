@@ -1,5 +1,4 @@
 import { Link } from "@tanstack/react-router";
-import emblem from "@/assets/auritva-emblem.jpg.asset.json";
 import { edits, genderEdits, products } from "@/lib/storefront";
 import { ProductGrid } from "./product-grid";
 
@@ -9,20 +8,6 @@ export function HomePage() {
       <section className="latest-section" aria-label="AURITVA products">
         <ProductGrid products={products} priorityCount={2} />
         <div className="section-center"><Link className="text-link" to="/collections/$slug" params={{ slug: "all" }}>VIEW ALL PIECES <span aria-hidden="true">↗</span></Link></div>
-      </section>
-
-
-      <section className="philosophy" aria-labelledby="philosophy-title">
-        <div>
-          <p className="eyebrow">THE AURITVA PHILOSOPHY</p>
-          <h2 className="serif-heading philosophy__title" id="philosophy-title">An expression<br />of self.</h2>
-          <p className="philosophy__copy">Style is more than what you wear. It is how you move through the world.</p>
-        </div>
-        <div className="philosophy__body">
-          <p>AURITVA is an invitation to embrace quiet confidence, considered details, and the beauty of being entirely yourself.</p>
-          <p>Thoughtful silhouettes and enduring textures meet a contemporary point of view—pieces to live in, and return to.</p>
-          <Link className="text-link" to="/about">DISCOVER THE HOUSE <span aria-hidden="true">↗</span></Link>
-        </div>
       </section>
 
       <section className="edit-section" aria-labelledby="edit-title">

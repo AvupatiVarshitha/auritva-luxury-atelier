@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { Heart, X } from "lucide-react";
 import { formatPrice, type Product } from "@/lib/storefront";
 import { useStorefront } from "./store-context";
+import { ProductImage } from "./product-image";
 
 export function ProductCard({ product, index = 0, priority = false }: { product: Product; index?: number; priority?: boolean }) {
   const { wishlist, toggleWishlist } = useStorefront();
@@ -18,9 +19,17 @@ export function ProductCard({ product, index = 0, priority = false }: { product:
           className="product-card__image-link"
           aria-label={`View ${product.name}`}
         >
-          <img className="product-card__image" src={product.image} alt={`${product.name} — ${product.gender} collection`} loading={priority ? "eager" : "lazy"} fetchPriority={priority ? "high" : "auto"} />
+          <ProductImage
+            pictureClassName="product-card__image-picture"
+            className="product-card__image"
+            src={product.image}
+            alt={`${product.name} — ${product.gender} collection`}
+            sizes="(max-width: 720px) 50vw, (max-width: 980px) 33vw, 25vw"
+            loading={priority ? "eager" : "lazy"}
+            fetchPriority={priority ? "high" : "auto"}
+          />
         </Link>
-        {product.isNew && <span className="product-card__label">JUST ARRIVED</span>}
+        {product.isNew && <span className="product-card__label">NEW DROP</span>}
         <button
           type="button"
           className="product-card__wishlist icon-button"
@@ -54,7 +63,14 @@ function QuickView({ product, onClose }: { product: Product; onClose: () => void
     <div className="modal-backdrop" onClick={onClose}>
       <section className="quick-view" role="dialog" aria-modal="true" aria-label={`Quick view: ${product.name}`} onClick={(event) => event.stopPropagation()}>
         <button className="quick-view__close icon-button" type="button" aria-label="Close quick view" onClick={onClose}><X size={20} /></button>
-        <img className="quick-view__image" src={product.image} alt={`${product.name} in the ${product.gender} collection`} />
+        <ProductImage
+          pictureClassName="quick-view__image-frame"
+          className="quick-view__image"
+          src={product.image}
+          alt={`${product.name} in the ${product.gender} collection`}
+          sizes="(max-width: 720px) 100vw, 50vw"
+          loading="eager"
+        />
         <div className="quick-view__content">
           <p className="eyebrow">{product.gender} · {product.category}</p>
           <h2 className="serif-heading quick-view__title">{product.name}</h2>

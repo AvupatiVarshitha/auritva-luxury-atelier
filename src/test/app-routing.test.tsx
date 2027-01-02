@@ -19,12 +19,17 @@ describe("App routing", () => {
     ["/about", "/about"],
     ["/account", "/account"],
     ["/contact", "/contact"],
+    ["/studio", "/studio"],
     ["/privacy", "/privacy"],
     ["/terms", "/terms"],
     ["/shipping", "/shipping"],
     ["/returns", "/returns"],
     ["/wishlist", "/wishlist"],
     ["/collections/all", "/collections/$slug"],
+    ["/collections/shirts", "/collections/$slug"],
+    ["/collections/outerwear", "/collections/$slug"],
+    ["/collections/knitwear", "/collections/$slug"],
+    ["/collections/trousers", "/collections/$slug"],
     ["/products/silk-column-shirt", "/products/$slug"],
   ])("matches %s to its storefront page", (url, routeId) => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
